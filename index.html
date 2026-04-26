@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暮らしの保健室 とまり木 | 立川市若葉町</title>
+  <meta name="description" content="体調、介護、子育て、家族のこと。大きな相談でなくても、ふらっと立ち寄れる場所。看護師に無料・予約不要で相談できる地域の居場所です。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:      #4A7C59;
+      --green-light:#6A9A74;
+      --terra:      #E8A87C;
+      --bg:         #FAF7F2;
+      --bg-section: #F3EDE4;
+      --text:       #3A3028;
+      --text-sub:   #7A6E64;
+      --white:      #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(74,124,89,0.12);
+    }
+
+    .nav-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--green);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-sub);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-btn {
+      background: var(--green);
+      color: var(--white);
+      padding: 8px 20px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover { background: var(--green-light); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--text);
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 72px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 64px 80px 80px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--green);
+      font-weight: 400;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .hero-title strong {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-sub);
+      line-height: 2;
+      max-width: 380px;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--green-light); }
+
+    .btn-text {
+      font-size: 13px;
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .btn-text:hover { border-bottom-color: var(--green); }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(74,124,89,0.15) 0%, transparent 60%);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 40px;
+      left: -24px;
+      background: var(--white);
+      padding: 20px 28px;
+      box-shadow: 0 8px 32px rgba(58,48,40,0.12);
+      border-left: 3px solid var(--terra);
+    }
+
+    .hero-badge .badge-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .hero-badge .badge-text {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    section { padding: 96px 0; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--terra);
+      font-weight: 400;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(22px, 2.5vw, 34px);
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 48px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--bg-section);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-image-accent {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      width: 120px;
+      height: 120px;
+      background: var(--terra);
+      opacity: 0.2;
+      border-radius: 2px;
+      z-index: -1;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-sub);
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .feature-item {
+      padding: 20px;
+      background: var(--bg);
+      border-radius: 2px;
+      border-left: 2px solid var(--green);
+    }
+
+    .feature-item .feature-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--green);
+      opacity: 0.6;
+    }
+
+    .feature-item .feature-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    /* ─── SERVICES ─── */
+    #services {
+      background: var(--bg);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .service-card {
+      background: var(--bg-section);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(58,48,40,0.1);
+    }
+
+    .service-card-img {
+      width: 100%;
+      aspect-ratio: 3/2;
+      object-fit: cover;
+    }
+
+    .service-card-body {
+      padding: 28px;
+    }
+
+    .service-card-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .service-card-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--white);
+    }
+
+    .service-card-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .service-card-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+
+    .service-card-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      background: var(--bg);
+      border: 1px solid var(--green);
+      border-radius: 100px;
+      font-size: 11px;
+      color: var(--green);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── EVENTS STRIP ─── */
+    #events {
+      background: var(--green);
+      padding: 80px 0;
+    }
+
+    #events .section-label { color: rgba(255,255,255,0.6); }
+    #events .section-title { color: var(--white); }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 48px;
+    }
+
+    .event-item {
+      background: rgba(255,255,255,0.08);
+      padding: 28px 24px;
+      transition: background 0.2s;
+    }
+
+    .event-item:hover { background: rgba(255,255,255,0.15); }
+
+    .event-item .event-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .event-item .event-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .event-item .event-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+    }
+
+    /* ─── NEWS ─── */
+    #news {
+      background: var(--bg-section);
+    }
+
+    .news-list {
+      border-top: 1px solid rgba(74,124,89,0.15);
+    }
+
+    .news-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(74,124,89,0.15);
+      transition: background 0.2s;
+    }
+
+    .news-item:hover { background: rgba(74,124,89,0.04); }
+
+    .news-date {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-sub);
+      white-space: nowrap;
+      padding-top: 2px;
+      min-width: 96px;
+    }
+
+    .news-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      background: var(--terra);
+      color: var(--white);
+      font-size: 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .news-title {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ─── ACCESS ─── */
+    #access {
+      background: var(--bg);
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .access-map {
+      aspect-ratio: 4/3;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #e8e3dc;
+    }
+
+    .access-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: saturate(0.7) contrast(1.05);
+    }
+
+    .access-info dt {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--green);
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 28px;
+      margin-bottom: 6px;
+    }
+
+    .access-info dt:first-child { margin-top: 0; }
+
+    .access-info dd {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .access-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .access-badge {
+      padding: 6px 14px;
+      background: var(--bg-section);
+      border: 1px solid rgba(74,124,89,0.2);
+      border-radius: 100px;
+      font-size: 12px;
+      color: var(--text-sub);
+      font-weight: 300;
+    }
+
+    .contact-block {
+      margin-top: 36px;
+      padding: 24px;
+      background: var(--bg-section);
+      border-radius: 2px;
+      border-left: 3px solid var(--terra);
+    }
+
+    .contact-block .contact-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--terra);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .contact-block a {
+      font-size: 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 400;
+      border-bottom: 1px solid rgba(58,48,40,0.2);
+    }
+
+    .contact-block a:hover { color: var(--green); border-bottom-color: var(--green); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.6);
+      padding: 48px 0 32px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    .footer-brand {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 8px;
+    }
+
+    .footer-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-nav a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover { color: rgba(255,255,255,0.9); }
+
+    .footer-copy {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+
+      .nav-links, .nav-btn { display: none; }
+
+      .hamburger { display: flex; }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        z-index: 99;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+      }
+
+      .mobile-menu.open { display: flex; }
+
+      .mobile-menu a {
+        font-family: 'Noto Serif JP', serif;
+        font-size: 20px;
+        font-weight: 300;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .mobile-menu .mobile-btn {
+        background: var(--green);
+        color: var(--white);
+        padding: 14px 40px;
+        border-radius: 2px;
+        font-family: 'Noto Sans JP', sans-serif;
+        font-size: 14px;
+      }
+
+      #hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-image { height: 280px; order: -1; }
+      .hero-badge { display: none; }
+
+      .hero-content {
+        padding: 48px 24px 64px;
+      }
+
+      .about-grid,
+      .access-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .events-grid { grid-template-columns: 1fr 1fr; }
+
+      section { padding: 64px 0; }
+
+      .container { padding: 0 24px; }
+
+      .about-features { grid-template-columns: 1fr; }
+
+      .footer-inner { flex-direction: column; gap: 24px; }
+
+      .footer-nav { flex-wrap: wrap; gap: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .events-grid { grid-template-columns: 1fr; }
+      .news-item { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">暮らしの保健室 とまり木</a>
+  <ul class="nav-links">
+    <li><a href="#about">保健室とは</a></li>
+    <li><a href="#services">ご利用案内</a></li>
+    <li><a href="#events">イベント</a></li>
+    <li><a href="#news">お知らせ</a></li>
+    <li><a href="#access">アクセス</a></li>
+  </ul>
+  <a href="mailto:kurahoke.tomarigi@gmail.com" class="nav-btn">お問い合わせ</a>
+  <button class="hamburger" id="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="close-menu">保健室とは</a>
+  <a href="#services" class="close-menu">ご利用案内</a>
+  <a href="#events" class="close-menu">イベント</a>
+  <a href="#news" class="close-menu">お知らせ</a>
+  <a href="#access" class="close-menu">アクセス</a>
+  <a href="mailto:kurahoke.tomarigi@gmail.com" class="mobile-btn close-menu">お問い合わせ</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-label">Kurashi no Hokenshitsu Tomarigi</p>
+    <h1 class="hero-title">
+      医療や暮らしの相談ができる<br>
+      <strong>まちの保健室</strong>
+    </h1>
+    <p class="hero-desc">
+      体調のこと、介護のこと、子育てのこと、家族のこと。<br>
+      大きな相談でなくても、ふらっと立ち寄れる場所。<br>
+      看護師が無料・予約不要でお話を聞きます。
+    </p>
+    <div class="hero-cta">
+      <a href="#access" class="btn-primary">アクセスを見る</a>
+      <a href="#about" class="btn-text">保健室について →</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=900&q=80"
+      alt="温かみのある地域の居場所"
+      loading="eager"
+    >
+    <div class="hero-image-overlay"></div>
+    <div class="hero-badge">
+      <div class="badge-num">100<small style="font-size:14px">カ所</small></div>
+      <div class="badge-text">全国で広がる暮らしの保健室</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=700&q=80"
+          alt="スタッフと相談する住民"
+          loading="lazy"
+        >
+        <div class="about-image-accent"></div>
+      </div>
+      <div class="about-text reveal">
+        <p class="section-label">About</p>
+        <h2 class="section-title">暮らしの<br>保健室とは？</h2>
+        <p>
+          看護師の秋山正子さんが2011年に東京・新宿区の戸山団地で始めた「暮らしの保健室」。
+          地域に根ざした居場所として、いまでは全国約100カ所まで広がっています。
+        </p>
+        <p>
+          とまり木は、立川市若葉町団地に暮らす方々が、年齢・状況を問わず気軽に立ち寄れる場所として運営されています。
+          予約も費用も一切かかりません。
+        </p>
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-num">01</div>
+            <div class="feature-text">健康・暮らしの相談</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">02</div>
+            <div class="feature-text">カフェ・お茶の場</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">03</div>
+            <div class="feature-text">講座・講習会</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">04</div>
+            <div class="feature-text">野菜・焼き菓子の販売</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">05</div>
+            <div class="feature-text">体操・マッサージ</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">06</div>
+            <div class="feature-text">クラブ・サークル活動</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <p class="section-label">Services</p>
+      <h2 class="section-title">ご利用案内</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <img
+          class="service-card-img"
+          src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=80"
+          alt="看護師との相談"
+          loading="lazy"
+        >
+        <div class="service-card-body">
+          <div class="service-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <h3 class="service-card-title">健康・暮らしの相談</h3>
+          <p class="service-card-desc">
+            体調の不安、介護のこと、医療費のこと——看護師が丁寧にお話を聞きます。予約不要、無料でご利用いただけます。
+          </p>
+          <span class="service-card-tag">予約不要・無料</span>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <img
+          class="service-card-img"
+          src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"
+          alt="カフェでのひととき"
+          loading="lazy"
+        >
+        <div class="service-card-body">
+          <div class="service-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
+          </div>
+          <h3 class="service-card-title">カフェ・おしゃべりの場</h3>
+          <p class="service-card-desc">
+            コーヒーやお茶を飲みながら、ゆっくりとした時間を過ごせます。野菜や焼き菓子の販売も行っています。
+          </p>
+          <span class="service-card-tag">気軽に立ち寄れます</span>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <img
+          class="service-card-img"
+          src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80"
+          alt="講座・イベントの様子"
+          loading="lazy"
+        >
+        <div class="service-card-body">
+          <div class="service-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+          </div>
+          <h3 class="service-card-title">講座・クラブ活動</h3>
+          <p class="service-card-desc">
+            体操、料理教室、マッサージ、各種講習会など、暮らしを豊かにするプログラムを定期開催しています。
+          </p>
+          <span class="service-card-tag">カレンダーをご確認ください</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Events &amp; Activities</p>
+      <h2 class="section-title">こんな時間が流れています</h2>
+    </div>
+    <div class="events-grid">
+      <div class="event-item reveal">
+        <div class="event-icon">🌿</div>
+        <div class="event-title">健康相談</div>
+        <div class="event-desc">看護師が常駐。体のこと、薬のこと、気になることを気軽に話せます</div>
+      </div>
+      <div class="event-item reveal">
+        <div class="event-icon">☕</div>
+        <div class="event-title">カフェ・お茶会</div>
+        <div class="event-desc">ご近所の方とおしゃべりしながらゆったりした時間を</div>
+      </div>
+      <div class="event-item reveal">
+        <div class="event-icon">🥗</div>
+        <div class="event-title">料理教室・お料理</div>
+        <div class="event-desc">季節の食材を使った料理教室や試食会を開催</div>
+      </div>
+      <div class="event-item reveal">
+        <div class="event-icon">🧘</div>
+        <div class="event-title">体操・マッサージ</div>
+        <div class="event-desc">無理なく続けられる体操やリラックスできるマッサージ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <p class="section-label reveal">News</p>
+    <h2 class="section-title reveal">お知らせ</h2>
+    <div class="news-list">
+      <div class="news-item reveal">
+        <span class="news-date">2026.03.13</span>
+        <span class="news-tag">お知らせ</span>
+        <span class="news-title">ウェブサイトをオープンしました</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access">
+  <div class="container">
+    <p class="section-label reveal">Access</p>
+    <h2 class="section-title reveal">アクセス</h2>
+    <div class="access-grid">
+      <div class="access-map reveal">
+        <iframe
+          src="https://www.google.com/maps?q=東京都立川市若葉町4丁目25-1+若葉町団地37-101&output=embed"
+          allowfullscreen
+          loading="lazy"
+          title="とまり木の地図"
+        ></iframe>
+      </div>
+      <div class="reveal">
+        <dl class="access-info">
+          <dt>施設名</dt>
+          <dd>暮らしの保健室 とまり木</dd>
+          <dt>住所</dt>
+          <dd>〒190-0001<br>東京都立川市若葉町4丁目25-1<br>若葉町団地37-101<br><small style="color:var(--text-sub);font-size:12px">（グルメシティ立川若葉店 となり）</small></dd>
+          <dt>営業時間</dt>
+          <dd style="color:var(--text-sub);">※詳細はカレンダーをご確認ください</dd>
+          <dt>定休日</dt>
+          <dd style="color:var(--text-sub);">※詳細はカレンダーをご確認ください</dd>
+          <dt>メールアドレス</dt>
+          <dd><a href="mailto:kurahoke.tomarigi@gmail.com" style="color:var(--green);text-decoration:none;">kurahoke.tomarigi@gmail.com</a></dd>
+        </dl>
+        <div class="access-badges">
+          <span class="access-badge">🚻 バリアフリートイレ</span>
+          <span class="access-badge">🤱 授乳スペース</span>
+          <span class="access-badge">♿ オストメイト対応</span>
+          <span class="access-badge">🆓 相談無料</span>
+          <span class="access-badge">📅 予約不要</span>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Contact</div>
+          <a href="mailto:kurahoke.tomarigi@gmail.com">kurahoke.tomarigi@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">暮らしの保健室 とまり木</div>
+      <div class="footer-sub">
+        東京都立川市若葉町4丁目25-1 若葉町団地37-101<br>
+        kurahoke.tomarigi@gmail.com
+      </div>
+    </div>
+    <ul class="footer-nav">
+      <li><a href="#about">保健室とは</a></li>
+      <li><a href="#services">ご利用案内</a></li>
+      <li><a href="#events">イベント</a></li>
+      <li><a href="#news">お知らせ</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+  </div>
+  <div class="footer-copy">
+    © 2026 暮らしの保健室 とまり木. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.close-menu').forEach(el => {
+    el.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.boxShadow = window.scrollY > 20
+      ? '0 2px 20px rgba(58,48,40,0.08)'
+      : 'none';
+  });
+</script>
+
+</body>
+</html>
