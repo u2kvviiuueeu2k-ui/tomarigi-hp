@@ -12,11 +12,11 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --green:      #4A7C59;
-      --green-light:#6A9A74;
-      --terra:      #E8A87C;
+      --green:      #5B8A6B;
+      --green-light:#7BAD8A;
+      --terra:      #D4845A;
       --bg:         #FAF7F2;
-      --bg-section: #F3EDE4;
+      --bg-section: #F2EAE0;
       --text:       #3A3028;
       --text-sub:   #7A6E64;
       --white:      #FFFFFF;
@@ -28,8 +28,8 @@
       font-family: 'Noto Sans JP', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.8;
-      font-size: 15px;
+      line-height: 1.9;
+      font-size: 16px;
     }
 
     /* ─── NAV ─── */
@@ -43,7 +43,7 @@
       padding: 18px 48px;
       background: rgba(250, 247, 242, 0.92);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(74,124,89,0.12);
+      border-bottom: 1px solid rgba(91,138,107,0.12);
     }
 
     .nav-logo {
@@ -63,7 +63,7 @@
 
     .nav-links a {
       font-size: 13px;
-      font-weight: 300;
+      font-weight: 400;
       color: var(--text-sub);
       text-decoration: none;
       letter-spacing: 0.06em;
@@ -76,7 +76,7 @@
       background: var(--green);
       color: var(--white);
       padding: 8px 20px;
-      border-radius: 2px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 400;
       letter-spacing: 0.06em;
@@ -124,8 +124,26 @@
       letter-spacing: 0.2em;
       color: var(--green);
       font-weight: 400;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
       text-transform: uppercase;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .hero-pill {
+      background: rgba(91, 138, 107, 0.10);
+      border: 1px solid rgba(91, 138, 107, 0.28);
+      color: var(--green);
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
     }
 
     .hero-title {
@@ -143,8 +161,8 @@
     }
 
     .hero-desc {
-      font-size: 14px;
-      font-weight: 300;
+      font-size: 15px;
+      font-weight: 400;
       color: var(--text-sub);
       line-height: 2;
       max-width: 380px;
@@ -161,7 +179,7 @@
       background: var(--green);
       color: var(--white);
       padding: 14px 32px;
-      border-radius: 2px;
+      border-radius: 7px;
       text-decoration: none;
       font-size: 13px;
       font-weight: 400;
@@ -197,7 +215,7 @@
     .hero-image-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(74,124,89,0.15) 0%, transparent 60%);
+      background: linear-gradient(135deg, rgba(91,138,107,0.15) 0%, transparent 60%);
     }
 
     .hero-badge {
@@ -208,6 +226,7 @@
       padding: 20px 28px;
       box-shadow: 0 8px 32px rgba(58,48,40,0.12);
       border-left: 3px solid var(--terra);
+      border-radius: 0 8px 8px 0;
     }
 
     .hero-badge .badge-num {
@@ -226,7 +245,7 @@
     }
 
     /* ─── SECTION COMMONS ─── */
-    section { padding: 96px 0; }
+    section { padding: 120px 0; }
 
     .container {
       max-width: 1100px;
@@ -266,7 +285,7 @@
 
     .about-image {
       position: relative;
-      border-radius: 2px;
+      border-radius: 8px;
       overflow: hidden;
       aspect-ratio: 4/5;
     }
@@ -285,13 +304,13 @@
       height: 120px;
       background: var(--terra);
       opacity: 0.2;
-      border-radius: 2px;
+      border-radius: 8px;
       z-index: -1;
     }
 
     .about-text p {
-      font-size: 14px;
-      font-weight: 300;
+      font-size: 15px;
+      font-weight: 400;
       color: var(--text-sub);
       line-height: 2;
       margin-bottom: 20px;
@@ -307,7 +326,7 @@
     .feature-item {
       padding: 20px;
       background: var(--bg);
-      border-radius: 2px;
+      border-radius: 8px;
       border-left: 2px solid var(--green);
     }
 
@@ -344,7 +363,7 @@
 
     .service-card {
       background: var(--bg-section);
-      border-radius: 2px;
+      border-radius: 8px;
       overflow: hidden;
       transition: transform 0.3s, box-shadow 0.3s;
     }
@@ -390,8 +409,8 @@
     }
 
     .service-card-desc {
-      font-size: 13px;
-      font-weight: 300;
+      font-size: 14px;
+      font-weight: 400;
       color: var(--text-sub);
       line-height: 1.9;
     }
@@ -411,7 +430,7 @@
     /* ─── EVENTS STRIP ─── */
     #events {
       background: var(--green);
-      padding: 80px 0;
+      padding: 96px 0;
     }
 
     #events .section-label { color: rgba(255,255,255,0.6); }
@@ -427,6 +446,7 @@
     .event-item {
       background: rgba(255,255,255,0.08);
       padding: 28px 24px;
+      border-radius: 8px;
       transition: background 0.2s;
     }
 
@@ -446,10 +466,10 @@
     }
 
     .event-item .event-desc {
-      font-size: 12px;
-      font-weight: 300;
+      font-size: 13px;
+      font-weight: 400;
       color: rgba(255,255,255,0.65);
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
     /* ─── NEWS ─── */
@@ -458,7 +478,7 @@
     }
 
     .news-list {
-      border-top: 1px solid rgba(74,124,89,0.15);
+      border-top: 1px solid rgba(91,138,107,0.15);
     }
 
     .news-item {
@@ -466,11 +486,11 @@
       align-items: flex-start;
       gap: 32px;
       padding: 28px 0;
-      border-bottom: 1px solid rgba(74,124,89,0.15);
+      border-bottom: 1px solid rgba(91,138,107,0.15);
       transition: background 0.2s;
     }
 
-    .news-item:hover { background: rgba(74,124,89,0.04); }
+    .news-item:hover { background: rgba(91,138,107,0.04); }
 
     .news-date {
       font-family: 'Noto Serif JP', serif;
@@ -515,7 +535,7 @@
 
     .access-map {
       aspect-ratio: 4/3;
-      border-radius: 2px;
+      border-radius: 8px;
       overflow: hidden;
       background: #e8e3dc;
     }
@@ -540,10 +560,10 @@
     .access-info dt:first-child { margin-top: 0; }
 
     .access-info dd {
-      font-size: 14px;
-      font-weight: 300;
+      font-size: 15px;
+      font-weight: 400;
       color: var(--text);
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
     .access-badges {
@@ -556,18 +576,18 @@
     .access-badge {
       padding: 6px 14px;
       background: var(--bg-section);
-      border: 1px solid rgba(74,124,89,0.2);
+      border: 1px solid rgba(91,138,107,0.2);
       border-radius: 100px;
       font-size: 12px;
       color: var(--text-sub);
-      font-weight: 300;
+      font-weight: 400;
     }
 
     .contact-block {
       margin-top: 36px;
       padding: 24px;
       background: var(--bg-section);
-      border-radius: 2px;
+      border-radius: 8px;
       border-left: 3px solid var(--terra);
     }
 
@@ -690,7 +710,7 @@
         background: var(--green);
         color: var(--white);
         padding: 14px 40px;
-        border-radius: 2px;
+        border-radius: 7px;
         font-family: 'Noto Sans JP', sans-serif;
         font-size: 14px;
       }
@@ -714,7 +734,7 @@
 
       .events-grid { grid-template-columns: 1fr 1fr; }
 
-      section { padding: 64px 0; }
+      section { padding: 80px 0; }
 
       .container { padding: 0 24px; }
 
@@ -763,6 +783,11 @@
 <section id="hero">
   <div class="hero-content">
     <p class="hero-label">Kurashi no Hokenshitsu Tomarigi</p>
+    <div class="hero-pills">
+      <span class="hero-pill">予約不要</span>
+      <span class="hero-pill">無料</span>
+      <span class="hero-pill">看護師常駐</span>
+    </div>
     <h1 class="hero-title">
       医療や暮らしの相談ができる<br>
       <strong>まちの保健室</strong>
@@ -862,7 +887,7 @@
         >
         <div class="service-card-body">
           <div class="service-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           </div>
           <h3 class="service-card-title">健康・暮らしの相談</h3>
           <p class="service-card-desc">
@@ -898,7 +923,7 @@
         >
         <div class="service-card-body">
           <div class="service-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
           </div>
           <h3 class="service-card-title">講座・クラブ活動</h3>
           <p class="service-card-desc">
@@ -977,7 +1002,7 @@
           <dt>施設名</dt>
           <dd>暮らしの保健室 とまり木</dd>
           <dt>住所</dt>
-          <dd>〒190-0001<br>東京都立川市若葉町4丁目25-1<br>若葉町団地37-101<br><small style="color:var(--text-sub);font-size:12px">（グルメシティ立川若葉店 となり）</small></dd>
+          <dd>〒190-0001<br>東京都立川市若葉町4丁目25-1<br>若葉町団地37-101<br><small style="color:var(--text-sub);font-size:13px">（グルメシティ立川若葉店 となり）</small></dd>
           <dt>営業時間</dt>
           <dd style="color:var(--text-sub);">※詳細はカレンダーをご確認ください</dd>
           <dt>定休日</dt>
